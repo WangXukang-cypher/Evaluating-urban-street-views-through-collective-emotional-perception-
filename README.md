@@ -1,4 +1,4 @@
-# Emotion-VLM for ACMMM
+# Emotion-VLM 
 
 [中文说明 / Chinese Version](README_zh.md)
 
