@@ -1,0 +1,68 @@
+global:
+  eval_split: test
+  output_root: outputs/fb_sensitivity_and_seeds
+  checkpoint_name: best.pt
+
+experiments:
+  - name: seed_42
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - seed=42
+
+  - name: seed_123
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - seed=123
+
+  - name: seed_3407
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - seed=3407
+
+  - name: token_8
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - model.reasoning.explicit_tokens.num_tokens=8
+
+  - name: token_16
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - model.reasoning.explicit_tokens.num_tokens=16
+
+  - name: token_32
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - model.reasoning.explicit_tokens.num_tokens=32
+
+  - name: ratios_sparse
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - model.reasoning.selector_ratios=[0.05,0.1,0.15]
+
+  - name: ratios_default
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - model.reasoning.selector_ratios=[0.08,0.12,0.2,0.3]
+
+  - name: ratios_dense
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - model.reasoning.selector_ratios=[0.1,0.2,0.3,0.4]

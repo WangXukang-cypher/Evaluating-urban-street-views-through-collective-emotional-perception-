@@ -1,0 +1,35 @@
+global:
+  eval_split: test
+  output_root: outputs/category_leave_one_out
+  checkpoint_name: best.pt
+
+experiments:
+  - name: heldout_landscape
+    config: configs/full.yaml
+    overrides:
+      - data.category.path=metadata/post_category.csv
+      - data.category.id_column=main_id
+      - data.category.category_column=category
+      - data.category.match_field=main_id
+      - data.split.strategy=leave_one_category_out
+      - data.split.held_out_category=landscape
+
+  - name: heldout_life
+    config: configs/full.yaml
+    overrides:
+      - data.category.path=metadata/post_category.csv
+      - data.category.id_column=main_id
+      - data.category.category_column=category
+      - data.category.match_field=main_id
+      - data.split.strategy=leave_one_category_out
+      - data.split.held_out_category=life
+
+  - name: heldout_advertisement
+    config: configs/full.yaml
+    overrides:
+      - data.category.path=metadata/post_category.csv
+      - data.category.id_column=main_id
+      - data.category.category_column=category
+      - data.category.match_field=main_id
+      - data.split.strategy=leave_one_category_out
+      - data.split.held_out_category=advertisement

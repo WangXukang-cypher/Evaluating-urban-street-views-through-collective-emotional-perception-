@@ -1,0 +1,85 @@
+global:
+  eval_split: test
+  output_root: outputs/fb_clip_heatmap_per_category
+  checkpoint_name: best.pt
+
+experiments:
+  - name: clip_cityview
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - data.category_filter.include=[cityview]
+      - model.backbone.type=clip
+      - model.backbone.name=openai/clip-vit-base-patch32
+      - model.lora.enabled=false
+      - model.detail_stream.enabled=true
+      - train.epochs=12
+      - rl.enabled=false
+      - rl.stage2_epochs=0
+      - data.batch_size=8
+      - train.grad_accum_steps=1
+
+  - name: clip_person
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - data.category_filter.include=[person]
+      - model.backbone.type=clip
+      - model.backbone.name=openai/clip-vit-base-patch32
+      - model.lora.enabled=false
+      - model.detail_stream.enabled=true
+      - train.epochs=12
+      - rl.enabled=false
+      - rl.stage2_epochs=0
+      - data.batch_size=8
+      - train.grad_accum_steps=1
+
+  - name: clip_object
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - data.category_filter.include=[object]
+      - model.backbone.type=clip
+      - model.backbone.name=openai/clip-vit-base-patch32
+      - model.lora.enabled=false
+      - model.detail_stream.enabled=true
+      - train.epochs=12
+      - rl.enabled=false
+      - rl.stage2_epochs=0
+      - data.batch_size=8
+      - train.grad_accum_steps=1
+
+  - name: clip_lifestyle
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - data.category_filter.include=[lifestyle]
+      - model.backbone.type=clip
+      - model.backbone.name=openai/clip-vit-base-patch32
+      - model.lora.enabled=false
+      - model.detail_stream.enabled=true
+      - train.epochs=12
+      - rl.enabled=false
+      - rl.stage2_epochs=0
+      - data.batch_size=8
+      - train.grad_accum_steps=1
+
+  - name: clip_control
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - data.category_filter.include=[control]
+      - model.backbone.type=clip
+      - model.backbone.name=openai/clip-vit-base-patch32
+      - model.lora.enabled=false
+      - model.detail_stream.enabled=true
+      - train.epochs=12
+      - rl.enabled=false
+      - rl.stage2_epochs=0
+      - data.batch_size=8
+      - train.grad_accum_steps=1

@@ -1,0 +1,84 @@
+seed: 42
+
+data:
+  root: train_data
+  image_dir: train_data/filtered_photo
+  label_csv: train_data/emotion_score.csv
+  num_workers: 0
+  batch_size: 8
+  max_text_length: 64
+  split:
+    val_ratio: 0.15
+    test_ratio: 0.15
+    num_folds: 1
+    fold_index: 0
+
+prompts:
+  global_prompt: 这张图片给了你什么样的感觉？
+  emotion_queries:
+    - 哪些区域让人感到喜悦？
+    - 哪些区域让人感到信任？
+    - 哪些区域让人感到愤怒？
+    - 哪些区域让人感到悲伤？
+    - 哪些区域让人感到惊讶？
+    - 哪些区域让人感到恐惧？
+    - 哪些区域让人感到厌恶？
+    - 哪些区域让人感到期待？
+
+model:
+  variant: image_prompt
+  hidden_dim: 512
+  dropout: 0.1
+  backbone:
+    type: clip
+    name: openai/clip-vit-base-patch32
+    cache_dir: null
+  fusion:
+    type: concat_mlp
+    num_heads: 8
+  region_head:
+    method: similarity
+  freeze_backbone: false
+  trainable_keywords: []
+  lora:
+    enabled: false
+    r: 8
+    alpha: 16
+    dropout: 0.1
+    target_modules: [q_proj, v_proj]
+
+train:
+  epochs: 8
+  lr: 0.0001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  scheduler:
+    type: cosine
+    warmup_ratio: 0.1
+
+loss:
+  distribution:
+    type: kldiv
+  region_consistency:
+    weight: 0.0
+  sparsity:
+    enabled: false
+    weight: 0.0
+  diversity:
+    enabled: false
+    weight: 0.0
+  presence:
+    enabled: false
+    weight: 0.0
+    threshold: 0.12
+
+explain:
+  threshold:
+    method: percentile
+    value: 85
+  deletion_fraction: 0.2
+  overlay_alpha: 0.45
+
+output:
+  dir: outputs/image_prompt
+

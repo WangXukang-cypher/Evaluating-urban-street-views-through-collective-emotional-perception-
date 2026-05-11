@@ -1,0 +1,150 @@
+seed: 42
+
+data:
+  root: train_data
+  image_dir: train_data/filtered_photo
+  label_csv: train_data/emotion_score.csv
+  num_workers: 0
+  batch_size: 1
+  max_text_length: 64
+  split:
+    val_ratio: 0.15
+    test_ratio: 0.15
+    num_folds: 1
+    fold_index: 0
+
+prompts:
+  global_prompt: 这张图片给了你什么样的感觉？
+  emotion_queries:
+    - 哪些区域让人感到喜悦？
+    - 哪些区域让人感到信任？
+    - 哪些区域让人感到愤怒？
+    - 哪些区域让人感到悲伤？
+    - 哪些区域让人感到惊讶？
+    - 哪些区域让人感到恐惧？
+    - 哪些区域让人感到厌恶？
+    - 哪些区域让人感到期待？
+
+model:
+  variant: full
+  hidden_dim: 512
+  dropout: 0.1
+  backbone:
+    type: auto
+    name: Qwen/Qwen2.5-VL-3B-Instruct
+    cache_dir: null
+  fusion:
+    type: cross_attention
+    num_heads: 8
+  region_head:
+    method: similarity
+  detail_stream:
+    enabled: false
+    stage_channels: [64, 128, 256, 512]
+    blocks_per_stage: 2
+    vertical_attention_heads: 8
+  reasoning:
+    enabled: true
+    selector_ratios: [0.08, 0.12, 0.2, 0.3]
+    explicit_tokens:
+      enabled: true
+      num_tokens: 16
+      temperature: 0.8
+      vocab:
+        - face_expression
+        - body_pose
+        - eye_contact
+        - smile_signal
+        - crowd_density
+        - scene_brightness
+        - color_tone
+        - motion_blur
+        - object_symbol
+        - social_interaction
+        - spatial_focus
+        - context_cue
+        - event_trace
+        - texture_detail
+        - contrast_region
+        - background_cue
+  freeze_backbone: false
+  trainable_keywords: []
+  lora:
+    enabled: true
+    r: 8
+    alpha: 16
+    dropout: 0.1
+    target_modules: [q_proj, v_proj]
+
+train:
+  epochs: 8
+  grad_accum_steps: 8
+  lr: 0.0001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  optimizer:
+    foreach: false
+  multi_gpu:
+    enabled: true
+  scheduler:
+    type: cosine
+    warmup_ratio: 0.1
+
+loss:
+  distribution:
+    type: kldiv
+  coarse_distribution:
+    enabled: true
+    weight: 0.25
+  region_consistency:
+    weight: 0.5
+  refinement_consistency:
+    enabled: true
+    weight: 0.1
+  sparsity:
+    enabled: true
+    weight: 0.05
+  diversity:
+    enabled: true
+    weight: 0.05
+  presence:
+    enabled: false
+    weight: 0.1
+    threshold: 0.12
+  reasoning_alignment:
+    enabled: true
+    weight: 0.2
+  reasoning_entropy:
+    enabled: true
+    weight: 0.03
+  reasoning_consistency:
+    enabled: true
+    weight: 0.1
+
+explain:
+  threshold:
+    method: percentile
+    value: 85
+  deletion_fraction: 0.2
+  overlay_alpha: 0.45
+  rationale_top_k: 3
+
+rl:
+  enabled: true
+  weight: 0.1
+  entropy_weight: 0.01
+  stage2_epochs: 3
+  stage2_supervised_scale: 0.4
+  stage2_weight: 0.6
+  reward:
+    alignment: 1.0
+    stability: 0.5
+    coverage: 0.5
+    sparsity: 0.25
+    overlap: 0.25
+    deletion_margin: 0.2
+    reasoning_confidence: 0.2
+    reasoning_alignment: 0.3
+
+output:
+  dir: outputs/full

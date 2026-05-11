@@ -1,0 +1,62 @@
+global:
+  eval_split: test
+  output_root: outputs/paper_v2
+  checkpoint_name: best.pt
+
+experiments:
+  - name: image_only
+    config: configs/image_only.yaml
+
+  - name: image_prompt
+    config: configs/image_prompt.yaml
+
+  - name: full
+    config: configs/full.yaml
+
+  - name: full_clip_backbone
+    config: configs/full.yaml
+    overrides:
+      - model.backbone.type=clip
+      - model.backbone.name=openai/clip-vit-base-patch32
+      - model.lora.enabled=false
+      - model.detail_stream.enabled=true
+      - data.batch_size=8
+      - train.grad_accum_steps=1
+
+  - name: full_no_reasoning
+    config: configs/full.yaml
+    overrides:
+      - model.reasoning.enabled=false
+      - rl.enabled=false
+      - rl.stage2_epochs=0
+
+  - name: full_no_explicit_reasoning
+    config: configs/full.yaml
+    overrides:
+      - model.reasoning.explicit_tokens.enabled=false
+
+  - name: full_no_rl
+    config: configs/full.yaml
+    overrides:
+      - rl.enabled=false
+      - rl.stage2_epochs=0
+
+  - name: full_no_coarse_distribution
+    config: configs/full.yaml
+    overrides:
+      - loss.coarse_distribution.enabled=false
+
+  - name: full_no_region_consistency
+    config: configs/full.yaml
+    overrides:
+      - loss.region_consistency.weight=0.0
+
+  - name: full_no_refinement_consistency
+    config: configs/full.yaml
+    overrides:
+      - loss.refinement_consistency.enabled=false
+
+  - name: full_no_diversity
+    config: configs/full.yaml
+    overrides:
+      - loss.diversity.enabled=false

@@ -1,0 +1,39 @@
+global:
+  eval_split: test
+  output_root: outputs/fb_more_loss_ablations
+  checkpoint_name: best.pt
+
+experiments:
+  - name: full_reference
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+
+  - name: full_no_sparsity
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - loss.sparsity.enabled=false
+
+  - name: full_no_reasoning_alignment
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - loss.reasoning_alignment.enabled=false
+
+  - name: full_no_reasoning_entropy
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - loss.reasoning_entropy.enabled=false
+
+  - name: full_no_reasoning_consistency
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - loss.reasoning_consistency.enabled=false

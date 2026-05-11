@@ -1,0 +1,87 @@
+global:
+  eval_split: test
+  output_root: outputs/fb_paper_v2
+  checkpoint_name: best.pt
+
+experiments:
+  - name: image_only
+    config: configs/image_only.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+
+  - name: image_prompt
+    config: configs/image_prompt.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+
+  - name: full
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+
+  - name: full_clip_backbone
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - model.backbone.type=clip
+      - model.backbone.name=openai/clip-vit-base-patch32
+      - model.lora.enabled=false
+      - model.detail_stream.enabled=true
+      - data.batch_size=8
+      - train.grad_accum_steps=1
+
+  - name: full_no_reasoning
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - model.reasoning.enabled=false
+      - rl.enabled=false
+      - rl.stage2_epochs=0
+
+  - name: full_no_explicit_reasoning
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - model.reasoning.explicit_tokens.enabled=false
+
+  - name: full_no_rl
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - rl.enabled=false
+      - rl.stage2_epochs=0
+
+  - name: full_no_coarse_distribution
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - loss.coarse_distribution.enabled=false
+
+  - name: full_no_region_consistency
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - loss.region_consistency.weight=0.0
+
+  - name: full_no_refinement_consistency
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - loss.refinement_consistency.enabled=false
+
+  - name: full_no_diversity
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - loss.diversity.enabled=false

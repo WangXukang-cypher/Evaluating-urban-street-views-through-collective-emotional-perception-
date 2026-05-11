@@ -1,0 +1,45 @@
+global:
+  eval_split: test
+  output_root: outputs/fb_category_leave_one_out
+  checkpoint_name: best.pt
+
+experiments:
+  - name: heldout_cityview
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - data.split.strategy=leave_one_category_out
+      - data.split.held_out_category=cityview
+
+  - name: heldout_control
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - data.split.strategy=leave_one_category_out
+      - data.split.held_out_category=control
+
+  - name: heldout_lifestyle
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - data.split.strategy=leave_one_category_out
+      - data.split.held_out_category=lifestyle
+
+  - name: heldout_object
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - data.split.strategy=leave_one_category_out
+      - data.split.held_out_category=object
+
+  - name: heldout_person
+    config: configs/full.yaml
+    overrides:
+      - data.image_dir=fbdata
+      - data.label_csv=fbdata/fb.csv
+      - data.split.strategy=leave_one_category_out
+      - data.split.held_out_category=person
